@@ -42,6 +42,7 @@ export default function AboutPage() {
               <li><Check size={18} /> Top brands — HP, Dell, Lenovo, Apple, Acer, Asus</li>
               <li><Check size={18} /> Every product tested &amp; cleaned before sale</li>
               <li><Check size={18} /> Warranty &amp; genuine after-sales service</li>
+              <li><Check size={18} /> On-site service available</li>
               <li><Check size={18} /> Upgrades — RAM, SSD, battery &amp; more</li>
             </ul>
             <Link href="/products" className="btn btn-primary">
@@ -64,7 +65,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="stat-grid about-stats">
             <div className="stat stat-dark"><strong>10,000+</strong><span>Happy Customers</span></div>
-            <div className="stat"><strong>5+</strong><span>Years of Experience</span></div>
+            <div className="stat"><strong>25+</strong><span>Years of Experience</span></div>
             <div className="stat"><strong>40+</strong><span>Point Quality Check</span></div>
             <div className="stat stat-blue"><strong>100%</strong><span>Tested Products</span></div>
           </div>

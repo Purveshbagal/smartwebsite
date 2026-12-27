@@ -13,7 +13,7 @@ const TRUST = [
   { icon: CheckCircle, title: 'Quality Tested', text: '40+ point check' },
   { icon: Shield, title: 'Warranty', text: 'On every system' },
   { icon: Rupee, title: 'Best Price', text: 'Honest pricing' },
-  { icon: Wrench, title: 'Sales & Service', text: 'Repair & upgrades' },
+  { icon: Wrench, title: 'On-Site Service', text: 'Available' },
 ];
 
 const FEATURES = [
@@ -65,7 +65,7 @@ export default async function HomePage() {
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="eyebrow">
-              <Award size={14} /> Sales &amp; Service
+              <Award size={14} /> Sales &amp; Service · On-Site Service Available
             </span>
             <h1>
               Laptops &amp; Desktops at <span>Smart Prices</span>
@@ -85,7 +85,7 @@ export default async function HomePage() {
             <div className="hero-stats">
               <div><strong>10,000+</strong><span>Happy Customers</span></div>
               <div><strong>40+</strong><span>Quality Checks</span></div>
-              <div><strong>6 Mo.</strong><span>Warranty</span></div>
+              <div><strong>1 Year</strong><span>Warranty</span></div>
             </div>
           </div>
 

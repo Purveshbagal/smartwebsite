@@ -1054,3 +1054,12 @@ a.info-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
   .home-products::-webkit-scrollbar { display: none; }
   .home-products .p-card { flex: 0 0 calc(50% - 10px); scroll-snap-align: start; }
 }
+
+/* ---------- Phones: light violet top header and bottom bar ---------- */
+@media (max-width: 640px) {
+  .site-header, .mobile-bar { background: #ece4ff; border-color: #d3c4fa; }
+  .mobile-bar a { color: #514a70; }
+  .mobile-bar .mb-wa { color: #0b7a3b; }
+  .mobile-bar .mb-call span:first-child { border-color: #ece4ff; }
+  .site-header .nav-toggle { border-color: #d3c4fa; }
+}
