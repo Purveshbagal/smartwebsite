@@ -1010,7 +1010,32 @@ a.info-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
 }
 /* Tall photos must fit the box, not stretch it */
 .p-card-img, .pd-image { min-height: 0; flex: none; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.p-card-img img, .pd-image img { filter: drop-shadow(0 10px 10px rgba(23, 28, 82, 0.24)); }
+.p-card-img img, .pd-image img { filter: drop-shadow(0 4px 4px rgba(23, 28, 82, 0.3)); }
+/* Round stand under the product, so it sits on something instead of floating */
+.p-card-img, .pd-image { padding: 6% 9% 11.5%; overflow: hidden; }
+.pd-image { overflow: clip; }
+.p-card-img::before, .pd-image::before, .hl-visual::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(30, 20, 80, 0.42) 0%, rgba(30, 20, 80, 0.2) 38%, rgba(30, 20, 80, 0) 66%),
+    linear-gradient(180deg, #fff 0%, #efe6ff 100%);
+  box-shadow: 0 5px 0 #cdbcf3, 0 6px 0 #b9a5ea, 0 16px 18px -4px rgba(45, 27, 105, 0.38);
+}
+.p-card-img::before, .pd-image::before { width: 88%; height: 19%; bottom: 6%; }
+.p-card-img img, .pd-image img { position: relative; z-index: 1; object-position: 50% 100%; }
+.p-card-img .badges { z-index: 2; }
+.pd-image::before { box-shadow: 0 9px 0 #cdbcf3, 0 11px 0 #b9a5ea, 0 28px 26px -6px rgba(45, 27, 105, 0.38); }
+.hl-visual { padding-bottom: 26px; }
+.hl-visual::after { width: min(96%, 430px); height: 58px; bottom: 4px; }
+.hl-visual img { z-index: 1; align-self: end; }
+.hl-off { z-index: 2; }
+@media (max-width: 900px) { .pd-image { position: relative; top: auto; } }
+@media (max-width: 640px) {
+  .p-card-img, .pd-image { padding: 6% 9% 11.5%; }
+  .pd-image::before { box-shadow: 0 6px 0 #cdbcf3, 0 7px 0 #b9a5ea, 0 18px 18px -4px rgba(45, 27, 105, 0.38); }
+  .hl-visual { padding-bottom: 14px; }
+  .hl-visual::after { width: 104%; height: 32px; bottom: 2px; box-shadow: 0 4px 0 #cdbcf3, 0 5px 0 #b9a5ea, 0 12px 14px -4px rgba(0, 0, 0, 0.5); }
+}
 /* Home banner: rings and a pink-violet glow in place of the plain white circle */
 .hl-visual::before {
   background:
