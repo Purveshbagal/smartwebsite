@@ -1123,3 +1123,18 @@ a.info-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
 
 /* Login button in the header (shows the customer's first name after login) */
 .nav-login span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Home: local shop text + questions ---------- */
+.seo-local { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.seo-local .prose a { color: var(--blue); font-weight: 600; }
+.faq { display: grid; gap: 8px; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); }
+.faq p { margin-top: 8px; font-size: 13.5px; line-height: 1.6; }
+@media (max-width: 900px) { .seo-local { grid-template-columns: 1fr; gap: 16px; } .faq summary, .faq p { font-size: 13px; } }
+
+/* ---------- Local pages (computer shop in ...) ---------- */
+.landing-ctas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.landing-text { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.landing-link { display: block; color: var(--blue); font-weight: 600; margin-top: 6px; }
+@media (max-width: 900px) { .landing-text { grid-template-columns: 1fr; gap: 20px; } }

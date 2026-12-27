@@ -1,9 +1,11 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
 import MobileBar from '@/components/MobileBar';
 import { WhatsApp } from '@/components/Icons';
 import { getCustomer } from '@/lib/customers';
 import { safe } from '@/lib/products';
+import { shopData } from '@/lib/seo';
 import { waLink } from '@/lib/site';
 
 export default async function SiteLayout({ children }) {
@@ -11,6 +13,7 @@ export default async function SiteLayout({ children }) {
 
   return (
     <>
+      <JsonLd data={shopData} />
       <Header customerName={customer?.name.split(' ')[0]} />
       <main>{children}</main>
       <Footer />

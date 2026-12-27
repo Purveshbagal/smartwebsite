@@ -2,13 +2,20 @@ import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import { CategoryIcon, Grid, Search } from '@/components/Icons';
 import { CATEGORIES, getCategory } from '@/lib/categories';
+import { categoryPath, pageMeta } from '@/lib/seo';
 import { categoryCounts, listProducts, safe } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ searchParams }) {
-  const { category } = await searchParams;
-  return { title: getCategory(category)?.name || 'All Products' };
+  const { category, q } = await searchParams;
+  const cat = getCategory(category);
+  return pageMeta({
+    title: cat ? `${cat.name} in Shevgaon, Ahilyanagar` : 'Laptops, Computers & Accessories in Shevgaon',
+    description: `${cat ? cat.desc : 'Laptops, desktops, monitors, printers and accessories.'} See prices and buy at Smart Computer, Shevgaon, Ahilyanagar (Ahmednagar).`,
+    path: cat ? categoryPath(cat.slug) : '/products',
+    index: !q, // search result pages should not be in Google
+  });
 }
 
 const SORTS = [

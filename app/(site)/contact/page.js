@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import { Clock, Mail, MapPin, Phone, WhatsApp } from '@/components/Icons';
+import { pageMeta } from '@/lib/seo';
 import { SITE, waLink } from '@/lib/site';
 
-export const metadata = { title: 'Contact Us' };
+export const metadata = pageMeta({
+  title: 'Contact & Shop Address',
+  description: `Smart Computer: ${SITE.address}. Call or WhatsApp ${SITE.phone}. ${SITE.hours}.`,
+  path: '/contact',
+});
 
 export default function ContactPage() {
   const cards = [

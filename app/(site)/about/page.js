@@ -1,8 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight, Award, Check, CheckCircle, Rupee, Shield, Users, Wrench } from '@/components/Icons';
 import OwnerCard from '@/components/OwnerCard';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'About Us' };
+export const metadata = pageMeta({
+  title: 'About Us',
+  description: 'About Smart Computer, a computer and laptop shop in Shevgaon, Ahilyanagar (Ahmednagar), run by Javed Bagwan. 25+ years of experience and 10,000+ happy customers.',
+  path: '/about',
+});
 
 const VALUES = [
   { icon: CheckCircle, title: 'Honesty First', text: 'We clearly tell you the exact condition, specs and history of every machine. No surprises.' },

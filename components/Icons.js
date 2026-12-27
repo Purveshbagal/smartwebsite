@@ -91,9 +91,9 @@ export function SpecIcon({ name, ...props }) {
 export function LogoMark() {
   return (
     <span className="logo-mark">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4M8.5 10l2 2 4-4" />
+      <svg viewBox="80 90 352 340" aria-hidden="true">
+        <path fill="#fff" d="M124 104h264a40 40 0 0 1 40 40v156a40 40 0 0 1-40 40H284v44h52a16 16 0 0 1 0 32H176a16 16 0 0 1 0-32h52v-44H124a40 40 0 0 1-40-40V144a40 40 0 0 1 40-40z" />
+        <path fill="none" stroke="#3a4bff" strokeWidth="34" strokeLinecap="round" d="M301 174c-11-14-27-20-46-20-28 0-47 13-47 34 0 46 98 22 98 69 0 22-20 35-49 35-22 0-40-8-51-23" />
       </svg>
     </span>
   );

@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BuyNow from '@/components/BuyNow';
+import JsonLd from '@/components/JsonLd';
 import Gallery from '@/components/Gallery';
 import ProductCard from '@/components/ProductCard';
 import { Camera, CheckCircle, Cpu, ImageIcon, Phone, Shield, SpecIcon, Wrench, WhatsApp } from '@/components/Icons';
 import { fieldsFor, getCategory } from '@/lib/categories';
 import { getProductBySlug, getProductImages, listProducts } from '@/lib/products';
 import { canBuy } from '@/lib/razorpay';
+import { pageMeta, productData } from '@/lib/seo';
 import { SITE, formatPrice, imageUrl, waLink } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -16,10 +18,14 @@ export async function generateMetadata({ params }) {
   try {
     const p = await getProductBySlug(slug);
     if (!p) return { title: 'Product not found' };
-    return {
+    const price = formatPrice(p.price);
+    const specs = [p.processor, p.ram, p.storage, p.resolution].filter(Boolean).join(', ');
+    return pageMeta({
       title: p.name,
-      description: [p.brand, p.model, p.processor, p.ram, p.storage].filter(Boolean).join(' · ') || p.description?.slice(0, 150),
-    };
+      description: `${p.name}${price ? ` at ${price}` : ''}${specs ? `. ${specs}` : ''}. Buy at Smart Computer, Shevgaon, Ahilyanagar (Ahmednagar).`,
+      path: `/products/${p.slug}`,
+      image: imageUrl(p.main_image),
+    });
   } catch {
     return { title: 'Product' };
   }
@@ -46,6 +52,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
+      <JsonLd data={productData(p, cat, images.map((i) => i.image))} />
       <section className="pd-crumbs">
         <div className="container">
           <nav className="breadcrumb dark">

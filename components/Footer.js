@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CATEGORIES } from '@/lib/categories';
+import { LANDING_PAGES } from '@/lib/landingPages';
 import { SITE, waLink } from '@/lib/site';
 import { Clock, LogoMark, Mail, MapPin, Phone, WhatsApp } from './Icons';
 
@@ -15,7 +16,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="footer-about">
-            Your trusted shop for quality second-hand &amp; new laptops, desktops and computer accessories — tested,
+            Your trusted computer shop in Shevgaon, Ahilyanagar for second-hand &amp; new laptops, desktops and accessories — tested,
             honest pricing and real after-sales support.
           </p>
           <a href={waLink('Hi Smart Computer, I have an enquiry.')} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
@@ -30,6 +31,9 @@ export default function Footer() {
             <li><Link href="/products">All Products</Link></li>
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/contact">Contact Us</Link></li>
+            {LANDING_PAGES.map((p) => (
+              <li key={p.slug}><Link href={`/${p.slug}`}>{p.link}</Link></li>
+            ))}
           </ul>
         </div>
 

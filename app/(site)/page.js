@@ -1,13 +1,16 @@
 import Link from 'next/link';
+import Faq from '@/components/Faq';
 import HighlightSlider from '@/components/HighlightSlider';
 import OwnerCard from '@/components/OwnerCard';
 import ProductCard from '@/components/ProductCard';
 import { ArrowRight, Award, CategoryIcon, CheckCircle, Clock, MapPin, Phone, Rupee, Shield, Wrench } from '@/components/Icons';
 import { CATEGORIES, fieldsFor, getCategory } from '@/lib/categories';
 import { categoryCounts, listProducts, safe } from '@/lib/products';
+import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from '@/lib/seo';
 import { SITE, formatPrice, imageUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+export const metadata = pageMeta({ title: { absolute: HOME_TITLE }, description: HOME_DESCRIPTION, path: '/' });
 
 const TRUST = [
   { icon: CheckCircle, title: 'Quality Tested', text: '40+ point check' },
@@ -21,6 +24,14 @@ const FEATURES = [
   { icon: Shield, title: 'Warranty Included', text: 'Shop warranty on refurbished systems and company warranty on new laptops.' },
   { icon: Rupee, title: 'Best Price Guaranteed', text: 'Transparent pricing and the best configuration for your budget.' },
   { icon: Wrench, title: 'After-Sales Support', text: 'Upgrades, repairs and software installation — we are here after you buy.' },
+];
+
+const FAQ = [
+  { q: 'Where is Smart Computer in Shevgaon?', a: `We are at ${SITE.address}. The shop is open every day from 9:30 AM to 8:00 PM.` },
+  { q: 'Do you sell second-hand laptops?', a: 'Yes. We sell quality-checked second-hand laptops as well as new laptops. The price, condition and warranty are written on each product page.' },
+  { q: 'What else can I buy?', a: 'Desktops, monitors, printers, printer ink and accessories such as keyboards, mouse, chargers, RAM and SSD.' },
+  { q: 'Do you provide on-site service?', a: `Yes, on-site service is available. Call us on ${SITE.phone} to ask about your area.` },
+  { q: 'Can I buy online?', a: 'Yes. Open a product, press Buy Now, fill your details and pay online. You can also call or WhatsApp us first.' },
 ];
 
 const SLIDE_SPEC_KEYS = ['processor', 'ram', 'storage', 'resolution'];
@@ -58,7 +69,7 @@ export default async function HomePage() {
             src="/images/shop-front-1600.webp"
             srcSet="/images/shop-front-800.webp 800w, /images/shop-front-1600.webp 1600w"
             sizes="100vw"
-            alt="Smart Computers shop — sales & service"
+            alt="Smart Computer shop in Shevgaon, Ahilyanagar"
             fetchPriority="high"
           />
         </div>
@@ -68,7 +79,7 @@ export default async function HomePage() {
               <Award size={14} /> Sales &amp; Service · On-Site Service Available
             </span>
             <h1>
-              Laptops &amp; Desktops at <span>Smart Prices</span>
+              Computer &amp; Laptop Shop in <span>Shevgaon</span>
             </h1>
             <p className="lead">
               Quality-checked second-hand &amp; new laptops, desktops and every computer accessory — with warranty
@@ -245,6 +256,27 @@ export default async function HomePage() {
               <a href={`tel:${SITE.phoneRaw}`} className="btn btn-ghost-light btn-lg"><Phone size={16} /> Call Us</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ===== LOCAL SHOP + QUESTIONS ===== */}
+      <section className="section">
+        <div className="container seo-local">
+          <div className="prose">
+            <span className="kicker">Your Local Computer Shop</span>
+            <h2>Computer shop in Shevgaon, Ahilyanagar (Ahmednagar)</h2>
+            <p>
+              Smart Computer is a computer and laptop shop on Meri Road, Shevgaon. Customers from Shevgaon and across
+              Ahilyanagar district (earlier called Ahmednagar) come to us for laptops, desktops, monitors, printers and
+              accessories, and for service after they buy.
+            </p>
+            <p>
+              See our <Link href="/products?category=second-laptop">second-hand laptops</Link>,{' '}
+              <Link href="/products?category=second-desktop">desktops</Link>, <Link href="/products?category=monitor">monitors</Link> and{' '}
+              <Link href="/products?category=printer">printers</Link>, or <Link href="/contact">visit our shop</Link>.
+            </p>
+          </div>
+          <Faq items={FAQ} />
         </div>
       </section>
     </>
