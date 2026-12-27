@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useRef } from 'react';
 import { CATEGORIES } from '@/lib/categories';
 import { SITE } from '@/lib/site';
 import { CategoryIcon, ChevronDown, LogoMark, Mail, Menu, Phone, X, Clock } from './Icons';
@@ -16,7 +16,10 @@ const LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const close = (e) => {
+    if (e.target.closest('a') && toggle.current) toggle.current.checked = false;
+  };
   const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
@@ -46,10 +49,14 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav
-            className={`nav ${open ? 'open' : ''}`}
-            onClick={(e) => e.target.closest('a') && setOpen(false)}
-          >
+          {/* Mobile: a checkbox opens the sidebar, so the menu works even without JavaScript. */}
+          <input key={pathname} ref={toggle} type="checkbox" id="site-menu" className="site-menu-toggle" aria-label="Open menu" />
+          <label htmlFor="site-menu" className="nav-backdrop" aria-hidden="true" />
+          <nav className="nav" onClick={close}>
+            <div className="nav-head">
+              <span className="logo"><LogoMark /><span><b>Smart</b> Computer</span></span>
+              <label htmlFor="site-menu" className="nav-close" aria-label="Close menu"><X /></label>
+            </div>
             {LINKS.map((l) =>
               l.dropdown ? (
                 <div className="nav-item" key={l.href}>
@@ -82,9 +89,7 @@ export default function Header() {
             <a href={`tel:${SITE.phoneRaw}`} className="btn btn-primary btn-sm nav-cta">
               <Phone size={16} /> Call Now
             </a>
-            <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Menu">
-              {open ? <X /> : <Menu />}
-            </button>
+            <label htmlFor="site-menu" className="nav-toggle" aria-label="Menu"><Menu /></label>
           </div>
         </div>
       </header>

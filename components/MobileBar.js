@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE, waLink } from '@/lib/site';
-import { Grid, Mail, Phone, WhatsApp } from './Icons';
+import { Grid, Phone, Users, WhatsApp } from './Icons';
 
 function HomeIcon() {
   return (
@@ -32,8 +32,8 @@ export default function MobileBar() {
       <a href={waLink('Hi Smart Computer, I have an enquiry.')} target="_blank" rel="noreferrer" className="mb-wa">
         <WhatsApp /> WhatsApp
       </a>
-      <Link href="/contact" className={active('/contact')}>
-        <Mail /> Contact
+      <Link href="/about" className={active('/about')}>
+        <Users /> About Us
       </Link>
     </nav>
   );
