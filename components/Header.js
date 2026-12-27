@@ -5,16 +5,17 @@ import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { CATEGORIES } from '@/lib/categories';
 import { SITE } from '@/lib/site';
-import { CategoryIcon, ChevronDown, LogoMark, Mail, Menu, Phone, X, Clock } from './Icons';
+import { CategoryIcon, ChevronDown, LogoMark, Mail, Menu, Phone, User, X, Clock } from './Icons';
 
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/products', label: 'Products', dropdown: true },
+  { href: '/orders', label: 'My Orders' },
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
 ];
 
-export default function Header() {
+export default function Header({ customerName }) {
   const pathname = usePathname();
   const toggle = useRef(null);
   const close = (e) => {
@@ -78,7 +79,7 @@ export default function Header() {
                   </div>
                 </div>
               ) : (
-                <Link key={l.href} href={l.href} className={`nav-link ${isActive(l.href) ? 'active' : ''}`}>
+                <Link key={l.href} href={l.href} prefetch={l.href === '/orders' ? false : undefined} className={`nav-link ${isActive(l.href) ? 'active' : ''}`}>
                   {l.label}
                 </Link>
               )
@@ -86,6 +87,9 @@ export default function Header() {
           </nav>
 
           <div className="nav-actions">
+            <Link href={customerName ? '/orders' : '/login'} prefetch={false} className="btn btn-outline btn-sm nav-login">
+              <User size={16} /> <span>{customerName || 'Login'}</span>
+            </Link>
             <a href={`tel:${SITE.phoneRaw}`} className="btn btn-primary btn-sm nav-cta">
               <Phone size={16} /> Call Now
             </a>

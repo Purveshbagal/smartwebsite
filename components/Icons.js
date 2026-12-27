@@ -31,6 +31,7 @@ export const Sparkles = make(
 );
 export const Mouse = make(<><rect x="6" y="2" width="12" height="20" rx="6" /><path d="M12 6v4" /></>);
 export const DesktopPc = make(<><rect x="1.5" y="4" width="13" height="10" rx="1.5" /><path d="M8 14v5M5 19h6" /><rect x="17" y="4" width="5.5" height="15" rx="1.2" /><path d="M19 7.5h1.5M19 10h1.5" /></>);
+export const Cart = make(<><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12h10.8L21 7H6" /></>);
 export const Printer = make(<><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" rx="1" /></>);
 export const Ink = make(<path d="M12 2.5l5.7 6.2a8 8 0 1 1-11.4 0z" />);
 export const Shield = make(<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>);

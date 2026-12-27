@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import BuyNow from '@/components/BuyNow';
 import Gallery from '@/components/Gallery';
 import ProductCard from '@/components/ProductCard';
 import { Camera, CheckCircle, Cpu, ImageIcon, Phone, Shield, SpecIcon, Wrench, WhatsApp } from '@/components/Icons';
 import { fieldsFor, getCategory } from '@/lib/categories';
 import { getProductBySlug, getProductImages, listProducts } from '@/lib/products';
+import { canBuy } from '@/lib/razorpay';
 import { SITE, formatPrice, imageUrl, waLink } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -102,6 +104,7 @@ export default async function ProductPage({ params }) {
               )}
 
               <div className="pd-actions">
+                {canBuy(p) && <BuyNow productId={p.id} />}
                 <a href={waLink(enquiry)} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-lg">
                   <WhatsApp size={20} /> Enquire on WhatsApp
                 </a>

@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useRef } from 'react';
 import { ADMIN_PATH } from '@/lib/site';
-import { ExternalLink, Grid, Inbox, LogOut, LogoMark, Menu, Plus, X } from '../Icons';
+import { Cart, ExternalLink, Grid, Inbox, LogOut, LogoMark, Menu, Plus, X } from '../Icons';
 
-export default function AdminSidebar({ unread = 0 }) {
+export default function AdminSidebar({ unread = 0, newOrders = 0 }) {
   const pathname = usePathname();
   const router = useRouter();
   const toggle = useRef(null);
@@ -16,6 +16,7 @@ export default function AdminSidebar({ unread = 0 }) {
   const links = [
     { href: ADMIN_PATH, label: 'Products', icon: Grid, exact: true },
     { href: `${ADMIN_PATH}/products/new`, label: 'Add Product', icon: Plus },
+    { href: `${ADMIN_PATH}/orders`, label: 'Orders', icon: Cart, badge: newOrders },
     { href: `${ADMIN_PATH}/messages`, label: 'Messages', icon: Inbox, badge: unread },
   ];
 
@@ -32,7 +33,7 @@ export default function AdminSidebar({ unread = 0 }) {
       <div className="admin-bar">
         <label htmlFor="admin-menu" className="admin-burger">
           <Menu size={22} />
-          {unread > 0 && <span className="nav-badge">{unread}</span>}
+          {unread + newOrders > 0 && <span className="nav-badge">{unread + newOrders}</span>}
         </label>
         <Link href={ADMIN_PATH} className="logo logo-light">
           <LogoMark />

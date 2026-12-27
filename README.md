@@ -38,4 +38,5 @@ npm start
 
 - Shop phone, WhatsApp, email, address: `lib/site.js`
 - Admin username / password: `.env.local` (`ADMIN_USERNAME`, `ADMIN_PASSWORD`) — badlalyavar server restart kara.
+- Online payment (Buy Now): `.env.local` madhe `RAZORPAY_KEY_ID` ani `RAZORPAY_KEY_SECRET`. Keys nastil tar Buy Now button disat nahi. Badlalyavar server restart kara.
 - Admin link badlaycha asel tar: `app/sc-admin-x7k9` folder che nav badla ani `lib/site.js` madhe `ADMIN_PATH` same kara.

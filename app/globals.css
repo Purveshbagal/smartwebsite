@@ -1070,3 +1070,56 @@ a.info-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
   .cat-card { flex: 0 0 calc((100% - 48px) / 4); }
 }
 @media (max-width: 1100px) { .cat-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- Buy Now (Razorpay) ---------- */
+.p-card-link { display: flex; flex-direction: column; flex: 1; color: inherit; }
+.p-card-buy { padding: 0 16px 16px; }
+.p-card-buy .btn { padding: 9px 12px; font-size: 13.5px; }
+.pd-actions .buy-now { flex: 1 0 100%; }
+@media (max-width: 640px) {
+  .p-card-buy { padding: 0 9px 10px; }
+  .p-card-buy .btn { padding: 8px; font-size: 12px; }
+}
+
+/* ---------- Customer login, checkout, orders ---------- */
+.account-page { padding-inline: 16px; }
+.account-card { max-width: 400px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow); }
+.account-or { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0 8px; }
+.checkout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
+.checkout-item { display: grid; gap: 12px; }
+.checkout-item img { width: 100%; max-height: 220px; object-fit: contain; }
+.checkout-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); padding-top: 12px; }
+.checkout-total strong { font-size: 22px; color: var(--ink); }
+.orders { max-width: 820px; }
+.orders-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.orders-head h1 { font-size: 24px; }
+.order-card { display: flex; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.order-card img { width: 110px; height: 90px; object-fit: contain; flex: none; }
+.order-info { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.order-info a { color: var(--blue); font-weight: 600; }
+.order-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.order-top b { color: var(--ink); font-size: 15px; }
+.order-top .badge { flex: none; }
+.order-price { color: var(--ink); font-size: 16px; }
+.order-price small { color: #0d7a3c; font-size: 12px; }
+.order-tabs, .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.order-actions { margin: 16px 0 0; }
+.order-row { display: block; color: inherit; transition: 0.15s; }
+.order-row:hover { border-color: var(--blue); }
+.order-photo { width: 160px; height: 120px; object-fit: contain; margin-bottom: 12px; }
+.order-table td { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .checkout { grid-template-columns: 1fr; gap: 12px; }
+  .checkout-item { order: -1; }
+  .checkout-item img { max-height: 120px; }
+}
+@media (max-width: 640px) {
+  .orders-head h1 { font-size: 19px; }
+  .order-card { padding: 11px; gap: 10px; font-size: 12px; }
+  .order-card img { width: 72px; height: 64px; }
+  .order-top b { font-size: 13px; }
+  .account-card { padding: 20px 16px; }
+}
+
+/* Login button in the header (shows the customer's first name after login) */
+.nav-login span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
