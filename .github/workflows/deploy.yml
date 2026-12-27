@@ -1,0 +1,9 @@
+name: Deploy Smart Website
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail-with-body -sS -X POST https://deploy.awaitware.com/smartwebsite
