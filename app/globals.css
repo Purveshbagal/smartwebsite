@@ -615,9 +615,9 @@ a.info-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
   .site-header { background: #fff; backdrop-filter: none; }
   .site-header:has(.site-menu-toggle:checked) { z-index: 80; }
   .nav {
-    position: fixed; top: 0; left: 0; z-index: 2; width: min(290px, 84vw); height: 100vh; height: 100dvh;
+    position: fixed; top: 0; right: 0; z-index: 2; width: min(290px, 84vw); height: 100vh; height: 100dvh;
     flex-direction: column; align-items: stretch; background: #fff; padding: 12px 12px 80px; overflow-y: auto;
-    box-shadow: var(--shadow-lg); transform: translateX(-105%); visibility: hidden; transition: transform 0.22s, visibility 0.22s;
+    box-shadow: var(--shadow-lg); transform: translateX(105%); visibility: hidden; transition: transform 0.22s, visibility 0.22s;
   }
   .nav-head { display: flex; justify-content: space-between; align-items: center; padding: 0 0 10px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
   .nav-close { width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
