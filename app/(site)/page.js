@@ -44,7 +44,7 @@ function toSlide(p) {
 
 export default async function HomePage() {
   const [{ data: products, error }, { data: counts }, { data: highlighted }] = await Promise.all([
-    safe(() => listProducts({ limit: 8 }), []),
+    safe(() => listProducts({ limit: 4 }), []),
     safe(() => categoryCounts(), {}),
     safe(() => listProducts({ highlighted: true, sort: 'newest', limit: 10 }), []),
   ]);
@@ -168,7 +168,7 @@ export default async function HomePage() {
           {error ? (
             <div className="notice">Products could not be loaded right now. Please try again shortly.</div>
           ) : products.length ? (
-            <div className="product-grid">
+            <div className="product-grid home-products">
               {products.map((p) => <ProductCard key={p.id} p={p} />)}
             </div>
           ) : (

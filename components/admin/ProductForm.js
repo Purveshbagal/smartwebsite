@@ -177,7 +177,7 @@ export default function ProductForm({ product, images = [] }) {
       {/* 2. Main photo */}
       <div className="form-section">
         <h3>2. {isComputer ? (category.includes('desktop') ? 'Desktop' : 'Laptop') : 'Product'} Photo</h3>
-        <p className="hint">Choose how to upload. The photo is shown on a white background at the top of the product page and in the Home banner.</p>
+        <p className="hint">Choose how to upload. The photo is shown on a designed background at the top of the product page and in the Home banner.</p>
         <div className="upload-main">
           <div className={`upload-preview checker ${bg.state === 'working' ? 'busy' : ''}`}>
             {mainPreview ? <img src={mainPreview} alt="Preview" /> : <ImageIcon size={48} className="muted-icon" />}
